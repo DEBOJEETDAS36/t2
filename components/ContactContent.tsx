@@ -4,10 +4,18 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSiteEffects } from '@/lib/useSiteEffects'
 import { useEnquiry } from '@/lib/useEnquiry'
+import { useImages } from './ImagesProvider'
 import Pic from './Pic'
 import GlassSelect from './GlassSelect'
 const INTERESTS = ['Leisure holiday', 'MICE / corporate', 'Something else']
 const FAQ = [['What travel services do you offer?', 'We offer customised domestic and international tour packages, hotel reservations, flight bookings, visa assistance, and travel insurance.'], ['Do you provide customised tour packages?', 'Yes, we design personalised itineraries based on your destination preferences, travel dates, budget, number of travellers and special requirements.'], ['Do you organise group tours and private tours?', 'Yes, we can assist with group departures, private family holidays, honeymoon packages, corporate travel and tailor-made holidays, subject to availability.'], ['Can your company assist with visa applications?', 'Yes. We provide visa assistance, including guidance on documentation, application procedures and appointment requirements, wherever applicable. Visa approval remains at the discretion of the relevant embassy or immigration authority.']]
+
+// Hero photo slot: shows public/images/<name>.<ext> when it exists, otherwise a dashed placeholder with the size to use.
+function Slot({ name, label, priority }: { name: string; label: string; priority?: boolean }) {
+  const { find } = useImages()
+  return find(name) ? <div className="phi"><Pic name={name} alt={label.split(' · ')[0]} priority={priority} /></div> : <div className="pimg" data-l={label} />
+}
+
 export default function ContactContent() {
   useSiteEffects()
   const enq = useEnquiry('contact')
@@ -16,10 +24,15 @@ export default function ContactContent() {
   const [open, setOpen] = useState<number | null>(null)
   useEffect(() => { if (sent) setInterest('') }, [sent])
   return (<div className="pg">
-<header className="ph"><div className="orb o1"></div><div className="orb o2"></div><div className="wrap">
+<header className="ph contact-hero"><div className="orb o1"></div><div className="orb o2"></div>
+<div className="pg-hero-card">
+<Slot name="contact/hero" label="Contact hero · 2400×1000" priority />
+<div className="pg-hero-shade" />
+<div className="pg-hero-in">
 <span className="crumb glass reveal">Home <b>/</b> Contact</span>
 <h1 className="reveal" style={{'--d':'.1s'} as React.CSSProperties}>Let’s plan your <em>escape</em>.</h1>
-<p className="reveal" style={{'--d':'.2s'} as React.CSSProperties}>Share a few details and a travel designer will reply within one working day.</p></div></header>
+<p className="reveal" style={{'--d':'.2s'} as React.CSSProperties}>Share a few details and a travel designer will reply within one working day.</p>
+</div></div></header>
 <section style={{'paddingTop':'20px'} as React.CSSProperties}><div className="wrap cg">
 <form className="cf glass reveal" onSubmit={enq.onSubmit}><div className="full"><h2>Send an enquiry</h2></div>
 <input name="name" className="in" placeholder="Full name" required /><input name="email" className="in" type="email" placeholder="Email address" required />

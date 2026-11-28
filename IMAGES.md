@@ -17,6 +17,15 @@ Rebuild (or restart `npm run dev`) after adding files.
 | More page — flights section | `flights/flight-hero.jpg` (any file named `flight.*` also works) | Landscape, about 1000 × 700. Shown behind the boarding-pass card. |
 | More page — travel insurance section | `insurance/insurance-hero.jpg` (any file named `insurance.*` also works) | Landscape, about 1000 × 700. Shown behind the coverage summary card. |
 | Cruise page — hero | `cruise/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the hero headline. |
+| About page — hero | `about/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Your brand, our passion.” headline. |
+| Leisure page — hero | `leisure/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Holidays designed around you.” headline. |
+| MICE page — hero | `mice/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Events that move people, and businesses.” headline. |
+| Blogs page — hero | `blogs/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Stories & inspiration for the curious traveller.” headline. |
+| Gallery page — hero | `gallery/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Moments from the road.” headline. |
+| Contact page — hero | `contact/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Let’s plan your escape.” headline. |
+| More page — hero | `more/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Everything else, handled.” headline. |
+| More page — visa section | `visa/hero.jpg` (or any file named `visa.*` / `visa-hero.*`) | Landscape, about 1600 × 600. Shown above the visa details. |
+| More page — passport section | `passport/hero.jpg` (or any file named `passport.*` / `passport-hero.*`) | Landscape, about 1600 × 600. Shown above the passport details. |
 | Cruise page — cruise lines | `cruise/cordelia-cruise.jpg`, `royal-caribbean.jpg`, `singapore-dream-cruise.jpg`, `disney-cruise.jpg`, `norwegian-cruise-line.jpg`, `costa-cruise.jpg` | About 800 × 500. Optional line logos: `cruise/logo-<line-slug>.png` (for example `cruise/logo-royal-caribbean.png`). |
 | Cruise page — destinations | `cruise/dest-singapore.jpg`, `dest-dubai.jpg`, `dest-mediterranean.jpg`, `dest-europe.jpg`, `dest-alaska.jpg`, `dest-caribbean.jpg`, `dest-river-cruises.jpg`, `dest-coastal-cruises.jpg` | About 800 × 600. |
 | Testimonial photos | `testimonials/ananya-sen.jpg`, `rohan-mehta.jpg`, `priya-das.jpg` | Square, about 200 × 200. |

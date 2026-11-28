@@ -3,6 +3,13 @@ import type React from 'react'
 import Link from 'next/link'
 import { useSiteEffects } from '@/lib/useSiteEffects'
 import { useImages } from './ImagesProvider'
+import Pic from './Pic'
+
+// Hero photo slot: shows public/images/<name>.<ext> when it exists, otherwise a dashed placeholder with the size to use.
+function Slot({ name, label, priority }: { name: string; label: string; priority?: boolean }) {
+  const { find } = useImages()
+  return find(name) ? <div className="phi"><Pic name={name} alt={label.split(' · ')[0]} priority={priority} /></div> : <div className="pimg" data-l={label} />
+}
 
 export default function GalleryContent() {
   useSiteEffects()
@@ -13,6 +20,8 @@ export default function GalleryContent() {
   const photos = (() => {
     const stemMap = new Map<string, { src: string }>()
     for (const f of listAll('gallery')) {
+      // The page hero is its own slot, so don't repeat it in the photo grid.
+      if (/\/gallery\/hero\.[^.]+$/i.test(f.src)) continue
       const stem = f.src.replace(/\.[^.]+$/, '')
       const existing = stemMap.get(stem)
       if (!existing || f.src.endsWith('.jpeg')) stemMap.set(stem, f)
@@ -22,12 +31,16 @@ export default function GalleryContent() {
   const d = (s: string) => ({ '--d': s }) as React.CSSProperties
   return (
     <div className="pg">
-      <header className="ph">
+      <header className="ph gallery-hero">
         <div className="orb o1" /><div className="orb o2" />
-        <div className="wrap">
-          <span className="crumb glass reveal">Home <b>/</b> Gallery</span>
-          <h1 className="reveal" style={d('.1s')}>Moments from the <em>road</em>.</h1>
-          <p className="reveal" style={d('.2s')}>A look at the places, stays and people behind our journeys.</p>
+        <div className="pg-hero-card">
+          <Slot name="gallery/hero" label="Gallery hero · 2400×1000" priority />
+          <div className="pg-hero-shade" />
+          <div className="pg-hero-in">
+            <span className="crumb glass reveal">Home <b>/</b> Gallery</span>
+            <h1 className="reveal" style={d('.1s')}>Moments from the <em>road</em>.</h1>
+            <p className="reveal" style={d('.2s')}>A look at the places, stays and people behind our journeys.</p>
+          </div>
         </div>
       </header>
 

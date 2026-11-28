@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useSiteEffects } from '@/lib/useSiteEffects'
 import { useImages } from './ImagesProvider'
+import Pic from './Pic'
 const FLIGHTS: [string, string, string][] = [
   ['Domestic & International Flights', 'Bookings across major airlines and destinations worldwide.', 'plane'],
   ['Best Available Fares', 'Competitive airfares matched to your travel preferences and budget.', 'fares'],
@@ -87,22 +88,37 @@ const PASSPORT_ICONS: Record<string, React.ReactNode> = {
   appt: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 11h18" /><path d="m9 16 2 2 4-4" /></>,
 }
 const JUMP: [string, string][] = [['Flights', '#flights'], ['Visa', '#visa'], ['Travel Insurance', '#insurance'], ['Passport Assistance', '#passport']]
+
+// Hero photo slot: shows public/images/<name>.<ext> when it exists, otherwise a dashed placeholder with the size to use.
+function Slot({ name, label, priority }: { name: string; label: string; priority?: boolean }) {
+  const { find } = useImages()
+  return find(name) ? <div className="phi"><Pic name={name} alt={label.split(' · ')[0]} priority={priority} /></div> : <div className="pimg" data-l={label} />
+}
+
 export default function MoreContent() {
   useSiteEffects()
-  const { findAny } = useImages()
+  const { find, findAny } = useImages()
   const flightPic = findAny('flight', 'flights', 'flight-hero', 'air-travel', 'airplane', 'plane')
   const insurancePic = findAny('insurance', 'travel-insurance', 'insurance-hero', 'travel-protect', 'protection', 'medical')
+  const visaPic = find('visa/hero') || findAny('visa', 'visa-hero', 'visa-section')
+  const passportPic = find('passport/hero') || findAny('passport', 'passport-hero', 'passport-section')
   const [inTab, setInTab] = useState(0)
   return (
     <div className="pg">
-      <header className="ph"><div className="orb o1" /><div className="orb o2" /><div className="wrap">
-        <span className="crumb glass reveal">Home <b>/</b> More</span>
-        <h1 className="reveal" style={{ '--d': '.1s' } as React.CSSProperties}>Everything else, <em>handled</em>.</h1>
-        <p className="reveal" style={{ '--d': '.2s' } as React.CSSProperties}>Flights, visas, travel insurance and passport assistance — the practical details that make a journey effortless.</p>
-        <div className="sv-jump reveal" style={{ '--d': '.3s' } as React.CSSProperties} role="navigation" aria-label="More services">
-          {JUMP.map(([n, h]) => <a key={h} href={h} className="glass">{n}</a>)}
+      <header className="ph more-hero"><div className="orb o1" /><div className="orb o2" />
+        <div className="pg-hero-card">
+          <Slot name="more/hero" label="More hero · 2400×1000" priority />
+          <div className="pg-hero-shade" />
+          <div className="pg-hero-in">
+            <span className="crumb glass reveal">Home <b>/</b> More</span>
+            <h1 className="reveal" style={{ '--d': '.1s' } as React.CSSProperties}>Everything else, <em>handled</em>.</h1>
+            <p className="reveal" style={{ '--d': '.2s' } as React.CSSProperties}>Flights, visas, travel insurance and passport assistance — the practical details that make a journey effortless.</p>
+            <div className="sv-jump reveal" style={{ '--d': '.3s' } as React.CSSProperties} role="navigation" aria-label="More services">
+              {JUMP.map(([n, h]) => <a key={h} href={h} className="glass">{n}</a>)}
+            </div>
+          </div>
         </div>
-      </div></header>
+      </header>
 
       <section className="fl-sec" id="flights">
         <div className="wrap">
@@ -174,6 +190,12 @@ export default function MoreContent() {
               <h2>Visas, without the <em>guesswork</em></h2>
             </div>
             <p className="sub">Comprehensive visa assistance for international travellers — from understanding requirements and preparing documentation to appointments and pre-departure guidance.</p>
+          </div>
+
+          <div className="sv-media reveal">
+            {visaPic
+              ? <img className="pic" src={visaPic} alt="Visa services" loading="lazy" decoding="async" />
+              : <div className="pimg" data-l="Visa image · 1600×600" />}
           </div>
 
           <div className="sv-feature">
@@ -307,6 +329,12 @@ export default function MoreContent() {
               <h2>Passports, <em>painlessly</em> renewed</h2>
             </div>
             <p className="sub">From first applications to lost-passport emergencies, we help you assemble the right documents and keep your appointment on track.</p>
+          </div>
+
+          <div className="sv-media reveal">
+            {passportPic
+              ? <img className="pic" src={passportPic} alt="Passport assistance" loading="lazy" decoding="async" />
+              : <div className="pimg" data-l="Passport image · 1600×600" />}
           </div>
 
           <div className="sv-feature sv-rev">

@@ -3,24 +3,36 @@ import type React from 'react'
 import { useState } from 'react'
 import { useSiteEffects } from '@/lib/useSiteEffects'
 import { useEnquiry } from '@/lib/useEnquiry'
+import { useImages } from './ImagesProvider'
+import Pic from './Pic'
 const N = ['Tata Group','Infosys','Mahindra','HDFC','Asian Paints','Wipro','ITC','Reliance']
+
+// Hero photo slot: shows public/images/<name>.<ext> when it exists, otherwise a dashed placeholder with the size to use.
+function Slot({ name, label, priority }: { name: string; label: string; priority?: boolean }) {
+  const { find } = useImages()
+  return find(name) ? <div className="phi"><Pic name={name} alt={label.split(' · ')[0]} priority={priority} /></div> : <div className="pimg" data-l={label} />
+}
+
 export default function MiceContent() {
   useSiteEffects()
   const enq = useEnquiry('mice')
   const sent = enq.sent
   return (<div className="mice">
 
-<header className="hero"><div className="orb o1"></div><div className="orb o2"></div>
-<div className="wrap">
+<header className="hero mice-hero"><div className="orb o1"></div><div className="orb o2"></div>
+<div className="pg-hero-card">
+<Slot name="mice/hero" label="MICE hero · 2400×1000" priority />
+<div className="pg-hero-shade" />
+<div className="pg-hero-in">
 <span className="pill glass reveal"><b></b>Corporate travel &amp; events</span>
 <h1 className="reveal" style={{'--d':'.1s'} as React.CSSProperties}>Events that move <em>people</em>, and businesses.</h1>
 <p className="reveal" style={{'--d':'.2s'} as React.CSSProperties}>From boardroom retreats to global incentive trips — we design, manage and deliver seamless corporate experiences anywhere in the world.</p>
 <div className="cta reveal" style={{'--d':'.3s'} as React.CSSProperties}><a href="#rfp" className="btn pri">Request a proposal →</a><a href="#services" className="btn gh">What we offer</a></div>
 <div className="acr reveal" style={{'--d':'.4s'} as React.CSSProperties}><div className="glass"><b>M</b>Meetings</div><div className="glass"><b>I</b>Incentives</div><div className="glass"><b>C</b>Conferences</div><div className="glass"><b>E</b>Exhibitions</div></div>
-</div></header>
+</div></div></header>
 
 <div className="wrap"><div className="stats reveal">
-<div><b data-c="500">0</b><small>EVENTS DELIVERED</small></div>
+<div><b data-c="50000">0</b><small>EVENTS DELIVERED</small></div>
 <div><b data-c="60">0</b><small>CORPORATE CLIENTS</small></div>
 <div><b data-c="35">0</b><small>COUNTRIES</small></div>
 <div><b data-c="10000">0</b><small>MAX DELEGATES</small></div>
@@ -73,7 +85,7 @@ export default function MiceContent() {
 
 <section id="rfp" style={{'paddingTop':'0'} as React.CSSProperties}><div className="wrap"><div className="box glass reveal">
 <div><span className="eyebrow">Request a proposal</span><h2>Tell us about your <em>event</em></h2>
-<div className="info"><div><b>MICE desk</b>+91-XXXXXXXXXX</div><div><b>Email</b>mice@wanderline.com</div><div><b>Response time</b>Within 24 working hours</div></div></div>
+<div className="info"><div><b>MICE desk</b>+91-9830032368</div><div><b>Email</b>info@bents.in</div><div><b>Response time</b>Within 24 working hours</div></div></div>
 <form onSubmit={enq.onSubmit}>
 <input name="name" className="in" placeholder="Full name" required /><input name="company" className="in" placeholder="Company" required />
 <input name="email" className="in" type="email" placeholder="Work email" required /><input name="phone" className="in" placeholder="Phone" />

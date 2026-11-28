@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import type React from 'react'
 import ThemeToggle from './ThemeToggle'
 import Logo from './Logo'
-const L = [['Home', '/'], ['About Us', '/about'], ['Leisure', '/leisure'], ['Cruise', '/cruise'], ['MICE', '/mice'], ['Blogs', '/blogs'], ['Gallery', '/gallery'], ['Contact', '/contact']]
+const L = [['Home', '/'], ['About Us', '/about'], ['Leisure', '/leisure'], ['Cruise', '/cruise'], ['MICE', '/mice'], ['Blogs', '/blogs'], ['Gallery', '/gallery'], ['Contact Us', '/contact']]
 const MORE: [string, string][] = [
   ['Flights', '/more#flights'],
   ['Visa', '/more#visa'],

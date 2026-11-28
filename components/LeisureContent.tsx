@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useSiteEffects } from '@/lib/useSiteEffects'
 import { useImages } from './ImagesProvider'
+import Pic from './Pic'
 import { LEISURE_TOURS } from '@/data/leisure-tours'
 const PUBLIC_TOURS = LEISURE_TOURS
 const SLUG: Record<string, string> = Object.fromEntries(PUBLIC_TOURS.map(x => [x.name, x.slug]))
@@ -11,6 +12,13 @@ type Tour = [string, string, string, string[], number, string, number, number, s
 const T: Tour[] = PUBLIC_TOURS.map(x => [x.name, x.region, x.place, x.cats, x.days.length, x.label, x.price, x.rating, x.a, x.b, x.desc, x.img || [], x.cardImage || ''] as Tour)
 const LC: Record<string, string> = {'Bestseller':'','New':'teal','Few seats left':'red','Honeymoon pick':'pink','Group departure':'blue','Safari':'','Family favourite':'green'}
 const SEG = [['all', 'All tours'], ['dom', 'Domestic'], ['intl', 'International']]
+
+// Hero photo slot: shows public/images/<name>.<ext> when it exists, otherwise a dashed placeholder with the size to use.
+function Slot({ name, label, priority }: { name: string; label: string; priority?: boolean }) {
+  const { find } = useImages()
+  return find(name) ? <div className="phi"><Pic name={name} alt={label.split(' · ')[0]} priority={priority} /></div> : <div className="pimg" data-l={label} />
+}
+
 export default function LeisureContent() {
   useSiteEffects()
   const { find, findAny } = useImages()
@@ -33,11 +41,18 @@ export default function LeisureContent() {
   const reset = () => { setR('all'); setQ('') }
   return (
     <div className="pg">
-      <header className="ph"><div className="orb o1" /><div className="orb o2" /><div className="wrap">
-        <span className="crumb glass reveal">Home <b>/</b> Leisure</span>
-        <h1 className="reveal" style={{ '--d': '.1s' } as React.CSSProperties}>Holidays designed around <em>you</em>.</h1>
-        <p className="reveal" style={{ '--d': '.2s' } as React.CSSProperties}>Browse hand-crafted domestic and international tours — search and find your next escape.</p>
-      </div></header>
+      <header className="ph leisure-hero">
+        <div className="orb o1" /><div className="orb o2" />
+        <div className="pg-hero-card">
+          <Slot name="leisure/hero" label="Leisure hero · 2400×1000" priority />
+          <div className="pg-hero-shade" />
+          <div className="pg-hero-in">
+            <span className="crumb glass reveal">Home <b>/</b> Leisure</span>
+            <h1 className="reveal" style={{ '--d': '.1s' } as React.CSSProperties}>Holidays designed around <em>you</em>.</h1>
+            <p className="reveal" style={{ '--d': '.2s' } as React.CSSProperties}>Browse hand-crafted domestic and international tours — search and find your next escape.</p>
+          </div>
+        </div>
+      </header>
       <section style={{ paddingTop: 20 }}><div className="wrap">
         <div className="fp glass reveal">
           <div className="r1">

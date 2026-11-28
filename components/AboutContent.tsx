@@ -8,9 +8,9 @@ import Pic from './Pic'
 import { ABOUT as A } from '@/data/about'
 
 // A photo slot: shows public/images/<name>.<ext> when it exists, otherwise a dashed placeholder with the size to use.
-function Ph({ name, label }: { name: string; label: string }) {
+function Ph({ name, label, priority }: { name: string; label: string; priority?: boolean }) {
   const { find } = useImages()
-  return find(name) ? <div className="phi"><Pic name={name} alt={label.split(' · ')[0]} /></div> : <div className="pimg" data-l={label} />
+  return find(name) ? <div className="phi"><Pic name={name} alt={label.split(' · ')[0]} priority={priority} /></div> : <div className="pimg" data-l={label} />
 }
 
 export default function AboutContent() {
@@ -26,11 +26,15 @@ export default function AboutContent() {
     <div className="pg">
       <header className="ph abt-hero">
         <div className="orb o1" /><div className="orb o2" />
-        <div className="wrap">
-          <span className="crumb glass reveal">Home <b>/</b> About us</span>
-          <h1 className="reveal" style={d('.1s')}>Your brand, our <em>passion</em>.</h1>
-          <p className="reveal" style={d('.2s')}>Blithe Events &amp; Travels LLP — Bents — a premium travel and event management company for individuals, corporates and large groups.</p>
-          <a href="#who" className="abt-cue reveal" style={d('.35s')}><span>Discover our story</span><i>↓</i></a>
+        <div className="pg-hero-card">
+          <Ph name="about/hero" label="About hero · 2400×1000" priority />
+          <div className="pg-hero-shade" />
+          <div className="pg-hero-in">
+            <span className="crumb glass reveal">Home <b>/</b> About us</span>
+            <h1 className="reveal" style={d('.1s')}>Your brand, our <em>passion</em>.</h1>
+            <p className="reveal" style={d('.2s')}>Blithe Events &amp; Travels LLP — Bents — a premium travel and event management company for individuals, corporates and large groups.</p>
+            <a href="#who" className="abt-cue reveal" style={d('.35s')}><span>Discover our story</span><i>↓</i></a>
+          </div>
         </div>
       </header>
 

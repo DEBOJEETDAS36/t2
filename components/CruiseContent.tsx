@@ -113,7 +113,7 @@ export default function CruiseContent() {
         </form>
         <div className="ci reveal" style={d('.15s')}>
           <div className="c glass"><i>✆</i><div><small>Call us</small><b><a href={`tel:${contact[1].replace(/\s/g, '')}`}>{contact[1]}</a></b></div></div>
-          <div className="c glass"><i>✉</i><div><small>Email</small><b><a href={`mailto:${contact[0]}`}>{contact[0]}</a></b></div></div>
+          <div className="c glass"><i>✉</i><div><small>Email</small><b><a href="mailto:info@bents.in">info@bents.in</a></b></div></div>
           <div className="cr-note glass"><h3>Not sure where to start?</h3><p>Share your preferences, budget and travel requirements — we’ll help you choose the cruise experience that fits.</p></div>
         </div>
       </div></section>
