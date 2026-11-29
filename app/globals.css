@@ -276,7 +276,7 @@ section{padding:80px 0}}
 .alt{background:var(--bg2)}
 .mice .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative}
 .mice .steps:before{content:"";position:absolute;top:27px;left:5%;right:5%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--teal),transparent);opacity:.6}
-.mice .st{text-align:center;position:relative}
+.mice .st{text-align:center;position:relative;background:transparent;border:0;border-radius:0;padding:0}
 .mice .st i{width:56px;height:56px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;font:500 1.1rem var(--serif);font-style:normal;background:var(--bg);border:1px solid var(--gold);color:var(--gold);box-shadow:0 0 26px rgba(255,198,0,.25);transition:transform .6s var(--ease),background .4s,color .4s}
 .mice .st:hover i{transform:scale(1.15);background:var(--gold);color:#05191b}
 .mice .st h3{font:500 1rem var(--sans);margin-bottom:6px}
