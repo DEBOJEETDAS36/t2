@@ -1,10 +1,42 @@
 'use client'
 import type React from 'react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useSiteEffects } from '@/lib/useSiteEffects'
 import { useEnquiry } from '@/lib/useEnquiry'
 import { useImages } from './ImagesProvider'
 import Pic from './Pic'
+
+const CSS = ''
+
+function Rail({ label, children }: React.PropsWithChildren<{ label: string }>) {
+  return <div className="mx-rail" role="region" aria-label={label}>{children}</div>
+}
+
+function Photo({ name, alt }: { name: string; alt: string }) {
+  const { find } = useImages()
+  return find(name) ? <Pic name={name} alt={alt} /> : <div className="pimg" data-l={alt} />
+}
+
+const SERVICES = [
+  { k: 'M', t: 'Meetings', p: 'Purposeful gatherings designed around clear outcomes.', li: ['Agenda & facilitation', 'Board retreats', 'Executive meetings'], cta: 'Plan a meeting', a: '#eaf2f7', b: '#b9d1e1', c: '#557b92' },
+  { k: 'I', t: 'Incentives', p: 'Reward programmes that motivate teams and celebrate success.', li: ['Destination selection', 'Experiences & activities', 'Recognition moments'], cta: 'Create an incentive', a: '#f4ede3', b: '#d8bda3', c: '#7d5c42' },
+  { k: 'C', t: 'Conferences', p: 'End-to-end conferences for audiences of every scale.', li: ['Venue & stage design', 'Delegate travel', 'AV & production'], cta: 'Host a conference', a: '#edf4e8', b: '#b9d09f', c: '#64784f' },
+  { k: 'E', t: 'Exhibitions', p: 'Integrated exhibition programmes that make brands stand out.', li: ['Stand strategy', 'Visitor experience', 'Global sourcing'], cta: 'Plan an exhibition', a: '#f3e8e7', b: '#d7aea9', c: '#80544f' },
+]
+
+const VENUES = [
+  { n: 'Goa', tag: 'Beach resort', p: 'Coastal venues for relaxed incentive trips.', pax: '500', days: '3–5', a: '#dcecef', b: '#82adb5' },
+  { n: 'Dubai', tag: 'Global hub', p: 'World-class conference and exhibition facilities.', pax: '2,000', days: '2–4', a: '#eee7d7', b: '#c2a56f' },
+  { n: 'Thailand', tag: 'Island escape', p: 'Distinctive settings for rewards and leadership events.', pax: '800', days: '4–7', a: '#dde8dc', b: '#87a68a' },
+]
+
+const CAPS = [
+  { i: '01', t: 'Single accountable team', p: 'One point of contact from concept to completion.' },
+  { i: '02', t: 'Global supplier network', p: 'Trusted partners, venues and specialists worldwide.' },
+  { i: '03', t: 'On-ground delivery', p: 'Experienced teams wherever your guests arrive.' },
+  { i: '04', t: 'Transparent reporting', p: 'Clear budgets, updates and post-event insights.' },
+]
+
 const N = ['Tata Group','Infosys','Mahindra','HDFC','Asian Paints','Wipro','ITC','Reliance']
 
 // Hero photo slot: shows public/images/<name>.<ext> when it exists, otherwise a dashed placeholder with the size to use.
@@ -15,6 +47,9 @@ function Slot({ name, label, priority }: { name: string; label: string; priority
 
 export default function MiceContent() {
   useSiteEffects()
+  const { list } = useImages()
+  const logos = list('partners')
+  const loop = <T,>(a: T[]) => { const half = Array.from({ length: Math.max(1, Math.ceil(8 / a.length)) }).flatMap(() => a); return [...half, ...half] }
   const enq = useEnquiry('mice')
   const sent = enq.sent
   return (<div className="mice">
@@ -38,14 +73,18 @@ export default function MiceContent() {
 <div><b data-c="10000">0</b><small>MAX DELEGATES</small></div>
 </div></div>
 
-<section id="services"><div className="wrap">
-<div className="head reveal"><div><span className="eyebrow">What we do</span><h2>Four ways we make your <em>event</em> work</h2></div><p className="sub">One accountable team across planning, travel, venues and on-ground delivery.</p></div>
-<div className="pil">
-<div className="pc glass reveal" data-l="M"><h3>Meetings</h3><p>Focused offsites and board retreats in inspiring, distraction-free settings.</p><ul><li>Boardroom &amp; offsite retreats</li><li>Leadership summits</li><li>Team-building programmes</li></ul><a href="#rfp">Plan a meeting →</a></div>
-<div className="pc glass reveal" style={{'--d':'.1s'} as React.CSSProperties} data-l="I"><h3>Incentives</h3><p>Reward-driven travel that motivates teams and strengthens loyalty.</p><ul><li>Dealer &amp; sales incentive trips</li><li>Curated luxury experiences</li><li>Gala dinners &amp; awards nights</li></ul><a href="#rfp">Design an incentive →</a></div>
-<div className="pc glass reveal" data-l="C"><h3>Conferences</h3><p>Large-format conferences with full logistics, staging and delegate management.</p><ul><li>Venue sourcing &amp; AV production</li><li>Registration &amp; delegate travel</li><li>Hybrid &amp; live-streamed formats</li></ul><a href="#rfp">Host a conference →</a></div>
-<div className="pc glass reveal" style={{'--d':'.1s'} as React.CSSProperties} data-l="E"><h3>Exhibitions</h3><p>Trade shows and brand activations, from stand design to on-site support.</p><ul><li>Stand design &amp; fabrication</li><li>Group travel to global expos</li><li>Launch &amp; roadshow events</li></ul><a href="#rfp">Plan an exhibition →</a></div>
-</div></div></section>
+<style dangerouslySetInnerHTML={{ __html: CSS }} />
+
+<section id="services" className="mx mx-paper"><div className="wrap">
+<div className="mx-head reveal"><h2 className="mx-h">Four ways we make your <em>event</em> work</h2><span className="mx-brush" /><p className="mx-sub">One accountable team across planning, travel, venues and on-ground delivery.</p></div>
+<Rail label="services">
+{SERVICES.map(s => <div className="mx-pw" key={s.k}><article className="mx-pc" style={{'--a':s.a,'--b':s.b,'--c':s.c} as React.CSSProperties}>
+<div className="mx-art"><Photo name={`mice/svc-${s.t.toLowerCase()}`} alt={s.t} /></div>
+<span className="mx-letter" aria-hidden="true">{s.k}</span>
+<div className="mx-pcin"><h3>{s.t}</h3><p>{s.p}</p><ul>{s.li.map(x => <li key={x}>{x}</li>)}</ul><a href="#rfp">{s.cta} <span aria-hidden="true">→</span></a></div>
+</article></div>)}
+</Rail>
+</div></section>
 
 <section className="alt"><div className="wrap">
 <div className="head reveal"><div><span className="eyebrow">How it works</span><h2>From brief to <em>standing ovation</em></h2></div></div>
@@ -57,31 +96,30 @@ export default function MiceContent() {
 <div className="st reveal" style={{'--d':'.4s'} as React.CSSProperties}><i>05</i><h3>Review</h3><p>Reporting, feedback and ROI insights.</p></div>
 </div></div></section>
 
-<section><div className="wrap">
-<div className="head reveal"><div><span className="eyebrow">Featured destinations</span><h2>Venues with <em>presence</em></h2></div><p className="sub">Hand-picked destinations proven for groups from 20 to 2,000.</p></div>
-<div className="ven">
-<div className="v glass reveal"><div className="img" data-n="Dubai" style={{'--a':'#e0a800','--b':'#0e6a73'} as React.CSSProperties}><span className="tag">Conferences</span></div><div className="vb"><h3>Dubai</h3><p>World-class convention centres, desert galas and effortless connectivity.</p><div className="meta"><span><b>2,000</b> pax</span><span><b>4–6</b> days</span></div></div></div>
-<div className="v glass reveal" style={{'--d':'.1s'} as React.CSSProperties}><div className="img" data-n="Bali" style={{'--a':'#0e9196','--b':'#064a52'} as React.CSSProperties}><span className="tag">Incentives</span></div><div className="vb"><h3>Bali</h3><p>Cliffside resorts and private-villa programmes that feel like a reward.</p><div className="meta"><span><b>300</b> pax</span><span><b>4–5</b> days</span></div></div></div>
-<div className="v glass reveal" style={{'--d':'.2s'} as React.CSSProperties}><div className="img" data-n="Singapore" style={{'--a':'#4a7fb5','--b':'#1a2a52'} as React.CSSProperties}><span className="tag">Exhibitions</span></div><div className="vb"><h3>Singapore</h3><p>Asia’s hub for trade shows, product launches and regional summits.</p><div className="meta"><span><b>1,500</b> pax</span><span><b>3–5</b> days</span></div></div></div>
-<div className="v glass reveal"><div className="img" data-n="Goa" style={{'--a':'#14a37f','--b':'#0b3d56'} as React.CSSProperties}><span className="tag">Meetings</span></div><div className="vb"><h3>Goa</h3><p>Beachside offsites and leadership retreats close to home.</p><div className="meta"><span><b>400</b> pax</span><span><b>2–4</b> days</span></div></div></div>
-<div className="v glass reveal" style={{'--d':'.1s'} as React.CSSProperties}><div className="img" data-n="Thailand" style={{'--a':'#b85a7a','--b':'#2a2050'} as React.CSSProperties}><span className="tag">Incentives</span></div><div className="vb"><h3>Thailand</h3><p>Island hopping, gala nights and great value for large groups.</p><div className="meta"><span><b>800</b> pax</span><span><b>4–6</b> days</span></div></div></div>
-<div className="v glass reveal" style={{'--d':'.2s'} as React.CSSProperties}><div className="img" data-n="Switzerland" style={{'--a':'#3b8f6a','--b':'#0d2f4d'} as React.CSSProperties}><span className="tag">Meetings</span></div><div className="vb"><h3>Switzerland</h3><p>Alpine boardroom retreats for executive-level programmes.</p><div className="meta"><span><b>150</b> pax</span><span><b>3–5</b> days</span></div></div></div>
+<section className="mx mx-soft"><div className="wrap">
+<div className="mx-head reveal"><h2 className="mx-h mx-blue">Venues with <em>presence</em></h2><span className="mx-bar" /><p className="mx-sub">Hand-picked destinations proven for groups from 20 to 2,000.</p></div>
+<Rail label="destinations">
+{VENUES.map(v => <article className="mx-vc" key={v.n}>
+<div className="mx-vimg" style={{'--a':v.a,'--b':v.b} as React.CSSProperties}><Photo name={`mice/venue-${v.n.toLowerCase()}`} alt={v.n} /><span className="mx-tag">{v.tag}</span><span className="mx-city" aria-hidden="true">{v.n}</span></div>
+<h3>{v.n}</h3><p>{v.p}</p>
+<div className="mx-meta"><span><b>{v.pax}</b> pax</span><span><b>{v.days}</b> days</span></div>
+</article>)}
+</Rail>
+</div></section>
+
+<section className="mx mx-paper"><div className="wrap">
+<div className="mx-head reveal"><h2 className="mx-h mx-blue">Everything <em>handled</em></h2><span className="mx-bar" /></div>
+<div className="mx-caps">
+{CAPS.map(c => <article className="mx-cc" key={c.t}><i aria-hidden="true">{c.i}</i><h3>{c.t}</h3><p>{c.p}</p></article>)}
+</div>
+</div></section>
+
+<div className="partners"><p>Trusted by leading companies</p>{logos.length ? <div className="track logos">{loop(logos).map((l,i)=><img key={i} src={l.src} alt={l.name} className={l.orig?'orig':''} loading="lazy" />)}</div> : <div className="track">{[...N,...N].map((n,i)=><span key={i}>{n}</span>)}</div>}</div>
+
+<section><div className="wrap"><div className="qt glass reveal">
+<div className="qt-media"><Slot name="mice/testimonial" label="Testimonial photo · 900×900" /></div>
+<div className="qt-body"><p>“They ran our 600-person dealer conference across three cities without a single hiccup. Our team simply enjoyed it.”</p><small>— Head of Sales, Automotive Group</small></div>
 </div></div></section>
-
-<section className="alt"><div className="wrap">
-<div className="head reveal"><div><span className="eyebrow">Capabilities</span><h2>Everything <em>handled</em></h2></div></div>
-<div className="sv">
-<div className="s glass reveal"><i>✈</i><h3>Group air &amp; transfers</h3><p>Negotiated fares, manifests and seamless ground logistics.</p></div>
-<div className="s glass reveal" style={{'--d':'.1s'} as React.CSSProperties}><i>◈</i><h3>Venues &amp; hotels</h3><p>Contracted inventory and best-rate negotiation worldwide.</p></div>
-<div className="s glass reveal" style={{'--d':'.2s'} as React.CSSProperties}><i>✦</i><h3>Production &amp; AV</h3><p>Staging, lighting, content and hybrid broadcast.</p></div>
-<div className="s glass reveal"><i>☰</i><h3>Registration &amp; apps</h3><p>Delegate portals, agendas and live event apps.</p></div>
-<div className="s glass reveal" style={{'--d':'.1s'} as React.CSSProperties}><i>❖</i><h3>Gala &amp; entertainment</h3><p>Themed dinners, artists and signature moments.</p></div>
-<div className="s glass reveal" style={{'--d':'.2s'} as React.CSSProperties}><i>☾</i><h3>On-ground team</h3><p>Dedicated managers and 24/7 support throughout.</p></div>
-</div></div></section>
-
-<div className="partners"><p>Trusted by leading companies</p><div className="track">{[...N,...N].map((n,i)=><span key={i}>{n}</span>)}</div></div>
-
-<section><div className="wrap"><div className="qt glass reveal"><p>“They ran our 600-person dealer conference across three cities without a single hiccup. Our team simply enjoyed it.”</p><small>— Head of Sales, Automotive Group</small></div></div></section>
 
 <section id="rfp" style={{'paddingTop':'0'} as React.CSSProperties}><div className="wrap"><div className="box glass reveal">
 <div><span className="eyebrow">Request a proposal</span><h2>Tell us about your <em>event</em></h2>
@@ -89,10 +127,7 @@ export default function MiceContent() {
 <form onSubmit={enq.onSubmit}>
 <input name="name" className="in" placeholder="Full name" required /><input name="company" className="in" placeholder="Company" required />
 <input name="email" className="in" type="email" placeholder="Work email" required /><input name="phone" className="in" placeholder="Phone" />
-<select name="eventType" className="in"><option>Event type</option><option>Meeting</option><option>Incentive</option><option>Conference</option><option>Exhibition</option></select>
-<select name="groupSize" className="in"><option>Group size</option><option>20–50</option><option>50–200</option><option>200–1,000</option><option>1,000+</option></select>
-<textarea name="message" className="in full" placeholder="Destination, dates and anything else we should know"></textarea>
-<button className="btn pri full" style={{'justifySelf':'start'} as React.CSSProperties}>{sent?'Thank you — we’ll be in touch ✓':'Send request'}</button>{enq.err && <p className="ferr full">{enq.err}</p>}</form>
+<button className="btn pri" style={{'justifySelf':'start','width':'fit-content','padding':'9px 18px','fontSize':'.82rem'} as React.CSSProperties}>{sent?'Thank you — we’ll be in touch ✓':'Send request'}</button>{enq.err && <p className="ferr full">{enq.err}</p>}</form>
 </div></div></section>
 
 </div>)
