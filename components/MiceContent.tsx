@@ -155,8 +155,8 @@ export default function MiceContent() {
 <div className="pg-hero-shade" />
 <div className="pg-hero-in">
 <span className="pill glass reveal"><b></b>Corporate travel &amp; events</span>
-<h1 className="reveal" style={{'--d':'.1s'} as React.CSSProperties}>Events that move <em>people</em>, and businesses.</h1>
-<p className="reveal" style={{'--d':'.2s'} as React.CSSProperties}>From boardroom retreats to global incentive trips — we design, manage and deliver seamless corporate experiences anywhere in the world.</p>
+<h1 className="reveal" style={{'--d':'.1s'} as React.CSSProperties}>IMAGINATION MEETS EXECUTION</h1>
+<p className="reveal" style={{'--d':'.2s'} as React.CSSProperties}>Redefining the corporate journey.</p>
 <div className="cta reveal" style={{'--d':'.3s'} as React.CSSProperties}><a href="#rfp" className="btn pri">Request a proposal →</a><a href="#services" className="btn gh">What we offer</a></div>
 <div className="acr reveal" style={{'--d':'.4s'} as React.CSSProperties}><div className="glass"><b>M</b>Meetings</div><div className="glass"><b>I</b>Incentives</div><div className="glass"><b>C</b>Conferences</div><div className="glass"><b>E</b>Exhibitions</div></div>
 </div></div></header>

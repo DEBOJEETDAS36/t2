@@ -19,7 +19,7 @@ Rebuild (or restart `npm run dev`) after adding files.
 | Cruise page — hero | `cruise/Banner.jpeg` | Landscape, about 2400 × 1000. Shown behind the hero headline. |
 | About page — hero | `about/Banner.png` | Landscape, about 2400 × 1000. Shown behind the “Your brand, our passion.” headline. |
 | Leisure page — hero | `leisure/Banner.png` | Landscape, about 2400 × 1000. Shown behind the “Holidays designed around you.” headline. |
-| MICE page — hero | `mice/Banner.jpeg` | Landscape, about 2400 × 1000. Shown behind the “Events that move people, and businesses.” headline. |
+| MICE page — hero | `mice/Banner.jpeg` | Landscape, about 2400 × 1000. Shown behind the “Imagination meets execution.” headline. |
 | Blogs page — hero | `blogs/Banner.png` | Landscape, about 2400 × 1000. Shown behind the “Stories & inspiration for the curious traveller.” headline. |
 | Gallery page — hero | `gallery/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Moments from the road.” headline. |
 | Contact page — hero | `contact/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Let’s plan your escape.” headline. |

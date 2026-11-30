@@ -233,7 +233,7 @@ section{padding:80px 0}}
 .mice .mice-hero .pg-hero-in{padding:0 64px 72px}
 .mice .mice-hero h1{font-size:clamp(2.4rem,4.8vw,4.1rem);color:#fff;margin:16px 0 0}
 .mice .mice-hero h1 em{color:#ffd83d}
-.mice .mice-hero p{margin:20px 0 0;max-width:580px;color:rgba(255,255,255,.82)}
+.mice .mice-hero .pg-hero-in p{margin:20px 0 0;max-width:580px;color:#ffd83d;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .mice .mice-hero .pill{color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
 .mice .mice-hero .cta{justify-content:flex-start;margin-top:30px}
 .mice .mice-hero .btn.gh{color:#fff;border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.08)}
