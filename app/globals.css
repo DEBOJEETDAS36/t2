@@ -194,7 +194,7 @@ textarea.in{resize:none;height:90px}
 .info b{color:var(--fg);font-weight:500;display:block}
 /* footer */
 footer{padding:70px 0 34px;border-top:1px solid var(--line);background:var(--bg2)}
-.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:40px}
 footer h4{font:500 .75rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
 footer li{list-style:none;margin-bottom:10px;font-size:.88rem;color:var(--mute)}
 footer li a:hover{color:var(--fg)}
@@ -665,7 +665,7 @@ button:disabled,[aria-disabled="true"]{cursor:not-allowed}
 .pg .tli>*{transform:translateX(12px)}
 .visual{height:360px}
 }
-.fg{grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr))}.fg>div{min-width:0}footer li{overflow-wrap:anywhere}
+.fg{grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr))}.fg>div{min-width:0}footer li{overflow-wrap:anywhere}
 @media(max-width:960px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /*images*/
 .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
