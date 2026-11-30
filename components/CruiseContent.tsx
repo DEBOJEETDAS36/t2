@@ -38,7 +38,7 @@ export default function CruiseContent() {
     <div className="pg">
       {/* HERO */}
       <header className="cr-hero"><div className="cr-card">
-        <Slot name="cruise/hero" label="Cruise hero · 2400×1000" alt="Cruise ship at sea" sizes="(max-width: 1304px) 100vw, 1200px" priority />
+        <Slot name="cruise/Banner" label="Cruise hero · 2400×1000" alt="Cruise ship at sea" sizes="(max-width: 1304px) 100vw, 1200px" priority />
         <div className="cr-shade" />
         <div className="cr-waves" aria-hidden><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d={WAVE} fill="var(--bg)" /></svg><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d={WAVE} fill="var(--bg)" /></svg></div>
         <div className="cr-in">

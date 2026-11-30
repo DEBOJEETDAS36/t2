@@ -151,7 +151,7 @@ export default function MiceContent() {
 
 <header className="hero mice-hero"><div className="orb o1"></div><div className="orb o2"></div>
 <div className="pg-hero-card">
-<Slot name="mice/hero" label="MICE hero · 2400×1000" priority />
+<Slot name="mice/Banner" label="MICE hero · 2400×1000" priority />
 <div className="pg-hero-shade" />
 <div className="pg-hero-in">
 <span className="pill glass reveal"><b></b>Corporate travel &amp; events</span>

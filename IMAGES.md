@@ -16,11 +16,11 @@ Rebuild (or restart `npm run dev`) after adding files.
 | Blog cards | `blogs/bali-beyond-the-beaches.jpg`, `japan-in-autumn.jpg`, `planning-an-egypt-cruise.jpg` | About 800 × 500. |
 | More page — flights section | `flights/flight-hero.jpg` (any file named `flight.*` also works) | Landscape, about 1000 × 700. Shown behind the boarding-pass card. |
 | More page — travel insurance section | `insurance/insurance-hero.jpg` (any file named `insurance.*` also works) | Landscape, about 1000 × 700. Shown behind the coverage summary card. |
-| Cruise page — hero | `cruise/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the hero headline. |
-| About page — hero | `about/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Your brand, our passion.” headline. |
-| Leisure page — hero | `leisure/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Holidays designed around you.” headline. |
-| MICE page — hero | `mice/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Events that move people, and businesses.” headline. |
-| Blogs page — hero | `blogs/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Stories & inspiration for the curious traveller.” headline. |
+| Cruise page — hero | `cruise/Banner.jpeg` | Landscape, about 2400 × 1000. Shown behind the hero headline. |
+| About page — hero | `about/Banner.png` | Landscape, about 2400 × 1000. Shown behind the “Your brand, our passion.” headline. |
+| Leisure page — hero | `leisure/Banner.png` | Landscape, about 2400 × 1000. Shown behind the “Holidays designed around you.” headline. |
+| MICE page — hero | `mice/Banner.jpeg` | Landscape, about 2400 × 1000. Shown behind the “Events that move people, and businesses.” headline. |
+| Blogs page — hero | `blogs/Banner.png` | Landscape, about 2400 × 1000. Shown behind the “Stories & inspiration for the curious traveller.” headline. |
 | Gallery page — hero | `gallery/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Moments from the road.” headline. |
 | Contact page — hero | `contact/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Let’s plan your escape.” headline. |
 | More page — hero | `more/hero.jpg` | Landscape, about 2400 × 1000. Shown behind the “Everything else, handled.” headline. |

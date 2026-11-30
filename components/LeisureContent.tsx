@@ -44,7 +44,7 @@ export default function LeisureContent() {
       <header className="ph leisure-hero">
         <div className="orb o1" /><div className="orb o2" />
         <div className="pg-hero-card">
-          <Slot name="leisure/hero" label="Leisure hero · 2400×1000" priority />
+          <Slot name="leisure/Banner" label="Leisure hero · 2400×1000" priority />
           <div className="pg-hero-shade" />
           <div className="pg-hero-in">
             <span className="crumb glass reveal">Home <b>/</b> Leisure</span>

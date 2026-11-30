@@ -27,7 +27,7 @@ export default function AboutContent() {
       <header className="ph abt-hero">
         <div className="orb o1" /><div className="orb o2" />
         <div className="pg-hero-card">
-          <Ph name="about/hero" label="About hero · 2400×1000" priority />
+          <Ph name="about/Banner" label="About hero · 2400×1000" priority />
           <div className="pg-hero-shade" />
           <div className="pg-hero-in">
             <span className="crumb glass reveal">Home <b>/</b> About us</span>

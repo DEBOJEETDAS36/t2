@@ -24,7 +24,7 @@ export default function BlogsContent() {
   return (<div className="pg">
 <header className="ph blogs-hero"><div className="orb o1"></div><div className="orb o2"></div>
 <div className="pg-hero-card">
-<Slot name="blogs/hero" label="Blogs hero · 2400×1000" priority />
+<Slot name="blogs/Banner" label="Blogs hero · 2400×1000" priority />
 <div className="pg-hero-shade" />
 <div className="pg-hero-in">
 <span className="crumb glass reveal">Home <b>/</b> Blogs</span>
