@@ -206,7 +206,7 @@ export default function MiceContent() {
 <div className="partners"><p>Trusted by leading companies</p>{logos.length ? <div className="track logos">{loop(logos).map((l,i)=><img key={i} src={l.src} alt={l.name} className={l.orig?'orig':''} loading="lazy" />)}</div> : <div className="track">{[...N,...N].map((n,i)=><span key={i}>{n}</span>)}</div>}</div>
 
 <section><div className="wrap"><div className="qt glass reveal">
-<div className="qt-media"><Slot name="mice/testimonial" label="Testimonial photo · 900×900" /></div>
+<div className="qt-media"><Slot name="mice/Testimonial" label="Testimonial photo · 900×900" /></div>
 <div className="qt-body"><p>“They ran our 600-person dealer conference across three cities without a single hiccup. Our team simply enjoyed it.”</p><small>— Head of Sales, Automotive Group</small></div>
 </div></div></section>
 

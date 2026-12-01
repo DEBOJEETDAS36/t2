@@ -98,16 +98,16 @@ function Slot({ name, label, priority }: { name: string; label: string; priority
 export default function MoreContent() {
   useSiteEffects()
   const { find, findAny } = useImages()
-  const flightPic = findAny('flight', 'flights', 'flight-hero', 'air-travel', 'airplane', 'plane')
-  const insurancePic = findAny('insurance', 'travel-insurance', 'insurance-hero', 'travel-protect', 'protection', 'medical')
-  const visaPic = find('visa/hero') || findAny('visa', 'visa-hero', 'visa-section')
-  const passportPic = find('passport/hero') || findAny('passport', 'passport-hero', 'passport-section')
+  const flightPic = find('more/Flights') || findAny('flight', 'flights', 'flight-hero', 'air-travel', 'airplane', 'plane')
+  const insurancePic = find('more/Insurance') || findAny('insurance', 'travel-insurance', 'insurance-hero', 'travel-protect', 'protection', 'medical')
+  const visaPic = find('more/Visa') || find('visa/hero') || findAny('visa', 'visa-hero', 'visa-section')
+  const passportPic = find('more/Passport Services') || find('passport/hero') || findAny('passport', 'passport-hero', 'passport-section')
   const [inTab, setInTab] = useState(0)
   return (
     <div className="pg">
       <header className="ph more-hero"><div className="orb o1" /><div className="orb o2" />
         <div className="pg-hero-card">
-          <Slot name="more/hero" label="More hero · 2400×1000" priority />
+          <Slot name="more/Banner" label="More hero · 2400×1000" priority />
           <div className="pg-hero-shade" />
           <div className="pg-hero-in">
             <span className="crumb glass reveal">Home <b>/</b> More</span>
