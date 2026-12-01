@@ -161,7 +161,7 @@ h1{font-size:clamp(2.8rem,6.4vw,5.4rem)}
 @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(5);opacity:0}}
 /* blogs */
 .blogs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.blog{padding:14px;transition:transform .7s var(--ease),box-shadow .7s}
+.blog{padding:14px;transition:transform .7s var(--ease),box-shadow .7s;cursor:pointer}
 .blog:hover{transform:translateY(-8px);box-shadow:0 26px 50px -24px var(--glow)}
 .blog .img{height:190px;border-radius:14px}
 .blog .t{padding:20px 10px 8px}.blog small{color:var(--gold);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}

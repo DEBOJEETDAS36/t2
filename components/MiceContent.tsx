@@ -161,12 +161,6 @@ export default function MiceContent() {
 <div className="acr reveal" style={{'--d':'.4s'} as React.CSSProperties}><div className="glass"><b>M</b>Meetings</div><div className="glass"><b>I</b>Incentives</div><div className="glass"><b>C</b>Conferences</div><div className="glass"><b>E</b>Exhibitions</div></div>
 </div></div></header>
 
-<div className="wrap"><div className="stats reveal">
-<div><b data-c="50000">0</b><small>EVENTS DELIVERED</small></div>
-<div><b data-c="60">0</b><small>CORPORATE CLIENTS</small></div>
-<div><b data-c="35">0</b><small>COUNTRIES</small></div>
-<div><b data-c="10000">0</b><small>MAX DELEGATES</small></div>
-</div></div>
 
 <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
