@@ -36,7 +36,7 @@ const CSS = `
   transition:transform .6s var(--ease),box-shadow .6s}
 .mx-pc:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(11,35,38,.45)}
 .mx-art{position:absolute;inset:0;z-index:0}
-.mx-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,35,38,.12))}
+.mx-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 8%,rgba(255,255,255,.72) 46%,rgba(255,255,255,.95) 100%)}
 .mx-letter{position:absolute;top:2%;right:8%;font:italic 300 6rem/1 var(--serif);color:rgba(11,35,38,.12);pointer-events:none}
 .mx-pcin{position:relative;z-index:2}
 .mx-pcin h3{font:300 1.6rem/1.1 var(--serif);margin:0 0 10px;color:#0b2326}
@@ -87,7 +87,7 @@ const CSS = `
     radial-gradient(200px 160px at 82% 8%,color-mix(in srgb,var(--c) 30%,transparent),transparent 72%),
     linear-gradient(160deg,color-mix(in srgb,var(--a) 12%,#0a1e20),color-mix(in srgb,var(--b) 20%,#061618))}
 [data-theme=dark] .mx-pc:hover{box-shadow:0 26px 50px -28px rgba(0,0,0,.6)}
-[data-theme=dark] .mx-art::after{background:linear-gradient(180deg,transparent 45%,rgba(2,10,12,.35))}
+[data-theme=dark] .mx-art::after{background:linear-gradient(180deg,rgba(5,19,21,0) 8%,rgba(5,19,21,.72) 46%,rgba(5,19,21,.95) 100%)}
 [data-theme=dark] .mx-letter{color:rgba(255,255,255,.12)}
 [data-theme=dark] .mx-pcin h3{color:var(--fg)}
 [data-theme=dark] .mx-pcin p,[data-theme=dark] .mx-pcin ul{color:var(--mute)}
@@ -168,7 +168,7 @@ export default function MiceContent() {
 <div className="mx-head reveal"><h2 className="mx-h">Four ways we make your <em>event</em> work</h2><span className="mx-brush" /><p className="mx-sub">One accountable team across planning, travel, venues and on-ground delivery.</p></div>
 <Rail label="services">
 {SERVICES.map(s => <div className="mx-pw" key={s.k}><article className="mx-pc" style={{'--a':s.a,'--b':s.b,'--c':s.c} as React.CSSProperties}>
-<div className="mx-art"><Photo name={`mice/svc-${s.t.toLowerCase()}`} alt={s.t} /></div>
+<div className="mx-art"><Photo name={`mice/${s.t}`} alt={s.t} /></div>
 <span className="mx-letter" aria-hidden="true">{s.k}</span>
 <div className="mx-pcin"><h3>{s.t}</h3><p>{s.p}</p><ul>{s.li.map(x => <li key={x}>{x}</li>)}</ul><a href="#rfp">{s.cta} <span aria-hidden="true">→</span></a></div>
 </article></div>)}
